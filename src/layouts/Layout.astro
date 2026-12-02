@@ -8,12 +8,14 @@ export interface Props {
   };
 }
 
-const { title, canonicalPath = '', frontmatter } = Astro.props;
+const { title, canonicalPath, frontmatter } = Astro.props;
 // For Markdown files, frontmatter is available as well
 const pageTitle = title || frontmatter?.title || 'RKeelan.com';
-const pagePath = canonicalPath || frontmatter?.canonicalPath || '';
+const pagePath = canonicalPath ?? frontmatter?.canonicalPath;
+if (pagePath === undefined) throw new Error(`${Astro.url.pathname} has no canonicalPath`);
+const canonicalUrl = new URL(pagePath, Astro.site).href;
 const cssFiles = ["/css/styles.css"];
-// The deploy workflow rebuilds the site each 1 January, so the year stays current between pushes
+// The build sets the year for readers without JavaScript, and the footer script updates it in the browser
 const currentYear = new Date().getFullYear();
 const copyrightYears = currentYear > 2023 ? `2023–${currentYear}` : '2023';
 ---
@@ -35,8 +37,7 @@ const copyrightYears = currentYear > 2023 ? `2023–${currentYear}` : '2023';
         }
       }());
     </script>
-    <link rel="canonical" href={`https://www.rkeelan.com/${pagePath}`}>
-    <link rel='shortcut icon' type='image/x-icon' href='/favicon.ico' />
+    <link rel="canonical" href={canonicalUrl}>
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
     <link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32">
     <link rel="icon" type="image/png" href="/favicon-16x16.png" sizes="16x16">
@@ -47,12 +48,11 @@ const copyrightYears = currentYear > 2023 ? `2023–${currentYear}` : '2023';
     ))}
 
     <!-- Person JSON-LD -->
-    <script type="application/ld+json">
-    {JSON.stringify({
+    <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "Person",
       "name": "Richard Keelan",
-      "url": "https://www.rkeelan.com",
+      "url": Astro.site.href,
       "sameAs": [
         "https://github.com/rkeelan",
         "https://rkeelan.github.io",
@@ -71,8 +71,7 @@ const copyrightYears = currentYear > 2023 ? `2023–${currentYear}` : '2023';
         "name": "CompactFrameFormat",
         "url": "https://github.com/CompactFrameFormat"
       }
-    })}
-    </script>
+    })} />
 </head>
 <body>
     <header>
@@ -80,7 +79,7 @@ const copyrightYears = currentYear > 2023 ? `2023–${currentYear}` : '2023';
     </header>
     <nav>
         <ul class="menu-navigation-container">
-            <li><a href="/index.html">Home</a></li>
+            <li><a href="/">Home</a></li>
             <li class="nav-spacer"></li>
             <li class="theme-menu">
                 <button class="theme-trigger" id="theme-trigger" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="theme-options" aria-label="Theme: system">
@@ -104,15 +103,20 @@ const copyrightYears = currentYear > 2023 ? `2023–${currentYear}` : '2023';
         <slot />
     </main>
     <footer>
-        &copy; {copyrightYears} RKeelan. All rights reserved.
+        &copy; <span id="copyright-years">{copyrightYears}</span> RKeelan. All rights reserved.
     </footer>
     <script is:inline>
       (function () {
+        var copyright = document.getElementById("copyright-years");
+        var year = new Date().getFullYear();
+        if (year > 2023) {
+          copyright.textContent = "2023–" + year;
+        }
+
         var themeMenu = document.querySelector(".theme-menu");
         var trigger = document.getElementById("theme-trigger");
         var options = document.getElementById("theme-options");
         var themeButtons = document.querySelectorAll("[data-theme-option]");
-        var mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
         var storageKey = "theme-preference";
         var root = document.documentElement;
         var themeIcons = {
@@ -125,15 +129,11 @@ const copyrightYears = currentYear > 2023 ? `2023–${currentYear}` : '2023';
           return localStorage.getItem(storageKey) || "system";
         }
 
-        function getResolvedTheme(theme) {
-          return theme === "system" ? (mediaQuery.matches ? "dark" : "light") : theme;
-        }
-
         function applyTheme(theme) {
           if (theme === "system") {
             root.removeAttribute("data-theme");
           } else {
-            root.setAttribute("data-theme", getResolvedTheme(theme));
+            root.setAttribute("data-theme", theme);
           }
 
           themeButtons.forEach(function (button) {
@@ -189,14 +189,6 @@ const copyrightYears = currentYear > 2023 ? `2023–${currentYear}` : '2023';
             trigger.blur();
           }
         });
-
-        if (typeof mediaQuery.addEventListener === "function") {
-          mediaQuery.addEventListener("change", function () {
-            if (getStoredTheme() === "system") {
-              applyTheme("system");
-            }
-          });
-        }
 
         applyTheme(getStoredTheme());
       }());

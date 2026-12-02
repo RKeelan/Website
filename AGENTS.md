@@ -4,15 +4,16 @@ This file provides guidance to AI coding agents working in this repository.
 
 ## Project Overview
 
-Personal website built with Astro (static site generation) and deployed to GitHub Pages at https://www.rkeelan.com.
+Personal website built with Astro (static site generation) and deployed to GitHub Pages at https://rkeelan.com.
 
 ## Commands
 
 - `bun run dev` / `bun start` — local dev server (localhost:4321)
 - `bun run build` — production build to `./dist/`
 - `bun run preview` — preview production build locally
+- `bun run lint:pkg` — check that `package.json` pins exact dependency versions
 
-No test or lint commands are configured.
+No test commands are configured.
 
 ## Architecture
 
@@ -26,3 +27,11 @@ This is a minimal Astro static site. The key pieces:
 ## Deployment
 
 Pushes to `main` trigger a GitHub Actions workflow (`.github/workflows/deploy.yml`) that builds and deploys to GitHub Pages using `withastro/action@v6` on Bun 1.4.3 (Node.js 22 is also installed).
+
+## Public repository
+
+This repository is public, as part of a portfolio. Everything in it, including commit messages, issues and pull requests, is held to the standard of professional open-source work.
+
+- Write for any developer. Refer to roles ("the maintainer", "the user") rather than to people by name.
+- Keep working material (agents' notes, plans, state files and handoffs) out of tracked files. Put it in an issue, the PR description or an untracked file.
+- Keep private information out, such as paths from the maintainer's machines, machine or network names, email addresses, and names of people the maintainer knows.
