@@ -26,7 +26,7 @@ This is a minimal Astro static site. The key pieces:
 
 ## Deployment
 
-Pushes to `main` trigger a GitHub Actions workflow (`.github/workflows/deploy.yml`) that builds and deploys to GitHub Pages using `withastro/action@v6` on Bun 1.4.3 (Node.js 22 is also installed).
+Pushes to `main` trigger a GitHub Actions workflow (`.github/workflows/deploy.yml`) that builds and deploys to GitHub Pages using `withastro/action@v6` on Bun 1.5.0 (Node.js 22 is also installed).
 
 After every deploy, wait for the workflow to finish, then open https://rkeelan.com in Chrome. Check the home page and every page the change affects, looking at how they render and for console errors and failed requests. If Chrome automation can't take screenshots, take them with headless Chrome. Report what was checked and what wasn't.
 

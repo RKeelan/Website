@@ -15,6 +15,6 @@ jobs:
         with:
           path: .
           node-version: 22
-          package-manager: bun@1.4.3
+          package-manager: bun@1.5.0
       - name: Check dependency pinning
         run: bun run lint:pkg
