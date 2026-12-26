@@ -8,7 +8,7 @@
         "astro": "7.4.13",
       },
       "devDependencies": {
-        "npm-package-json-lint": "11.1.0",
+        "npm-package-json-lint": "11.3.0",
       },
     },
   },
@@ -519,7 +519,7 @@
 
     "normalize-path": ["normalize-path@3.0.0", "", {}, "sha512-6eZs5Ls3WtCisHWp9S2GUy8dqkpGi4BVSz3GaqiE6ezub0512ESztXUwUB6C6IKbQkY2Pnb/mD4WYojCRwcwLA=="],
 
-    "npm-package-json-lint": ["npm-package-json-lint@11.1.0", "", { "dependencies": { "chalk": "4.1.2", "cosmiconfig": "10.0.1", "debug": "4.4.3", "globby": "11.1.0", "ignore": "7.0.16", "jsonc-parser": "3.3.1", "meow": "9.0.0", "minimatch": "11.0.9", "semver": "7.8.6", "strip-json-comments": "3.1.1", "type-fest": "6.0.3", "validate-npm-package-name": "8.0.0" }, "bin": { "npmPkgJsonLint": "dist/cli.js" } }, "sha512-c8hGQJs+KhjkumuDhf/2NghjXCpClaL0fGIWLcCaaINCxHa8vxpVtVOxii1PwoN8FpiTBo1qC73UbxTRxEJvKQ=="],
+    "npm-package-json-lint": ["npm-package-json-lint@11.3.0", "", { "dependencies": { "chalk": "4.1.2", "cosmiconfig": "10.0.1", "debug": "4.4.3", "globby": "11.1.0", "ignore": "7.0.16", "jsonc-parser": "3.3.1", "meow": "9.0.0", "minimatch": "11.0.9", "semver": "7.8.6", "strip-json-comments": "3.1.1", "type-fest": "6.0.3", "validate-npm-package-name": "8.0.0" }, "bin": { "npmPkgJsonLint": "dist/cli.js" } }, "sha512-38mmu515v5xQd8rNPiS56qYNwtvEa4LeDjeRrtnqdX7uHWkwFXOiph0sNr5cIi9AXTECAlc/xtZorwHq4aG2Fw=="],
 
     "nth-check": ["nth-check@2.1.1", "", { "dependencies": { "boolbase": "^1.0.0" } }, "sha512-lqjrjmaOoAnWfMmBPL+XNnynZh2+swxiX3WUE0s4yEHI6m+AwrK2UZOimIRl3X/4QctVqS8AiZjFqyOGrMXb/w=="],
 
